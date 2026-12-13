@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="Docs/Cover.png" width="100%" alt="Orbit · 基于 Cisco Secure Client 5.x 的 VPN 图形前端 · macOS 13+">
+  <img src="Docs/Orbit-Cisco-VPN.png" width="100%" alt="Orbit · Cisco VPN 图形前端 · macOS 13+ · 基于 Cisco Secure Client 5.x">
 </p>
 
 <p align="center">
