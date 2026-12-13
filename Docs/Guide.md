@@ -2,7 +2,7 @@
 
 [返回项目首页](../README.md)
 
-Orbit 是一个独立的 macOS VPN 图形客户端。它通过 Cisco Secure Client 建立隧道，在原生窗口中完成身份验证、连接管理、版本检查和条款确认。首次启动没有预设机构或网关。
+Orbit 是基于 Cisco Secure Client 5.x 的原生 VPN 图形前端，适用于 macOS 13 及以上版本。首次启动没有预设机构或网关。连接前请确认本机的 Cisco VPN 核心能正常工作。
 
 ![Orbit 首次启动示例](Orbit.png)
 
@@ -26,6 +26,8 @@ Orbit 是一个独立的 macOS VPN 图形客户端。它通过 Cisco Secure Clie
 </details>
 
 ## 首次安装 Cisco
+
+安装前请[核对系统兼容性](#兼容范围)。Orbit 可以在 macOS 13 上启动，Cisco 组件有单独的系统要求。
 
 ![首次安装确认弹窗，示例地址](Install.png)
 
@@ -88,7 +90,13 @@ swift test
 
 ## 兼容范围
 
-Orbit 使用 Cisco Secure Client 5.x 提供的 `/opt/cisco/secureclient/bin/vpn`，启动前会验证其 Cisco 签名。macOS 13 是 Orbit 的最低系统要求，安装 Cisco 前仍需核对所选版本支持的系统。
+| 项目 | 系统要求与实测结果 |
+| --- | --- |
+| Orbit | 最低系统版本为 macOS 13.0 Ventura。 |
+| Cisco Secure Client 5.1.20.333 | [Cisco 官方支持表（表 2）](https://www.cisco.com/c/en/us/td/docs/security/vpn_client/anyconnect/Cisco-Secure-Client-5/release/notes/release-notes-cisco-secure-client-5-1.html#os-support-5-0)列出的最低系统版本是 macOS 14 Sonoma，未列入 macOS 13 Ventura。 |
+| macOS 13.7.8 上的实测 | [图形客户端 5.1.20.2493 和 VPN 核心 5.1.20.333](https://www.cisco.com/c/en/us/td/docs/security/vpn_client/anyconnect/Cisco-Secure-Client-5/release/notes/release-notes-cisco-secure-client-5-1.html#secure-client-5-1-20-xxx-new-features)来自同一套发行包。图形客户端无法正常启动，Orbit 通过 Cisco 命令行工具成功连接。 |
+
+Orbit 调用 Cisco Secure Client 5.x 提供的 `/opt/cisco/secureclient/bin/vpn`，启动前会验证其 Cisco 签名。若 VPN 核心或后台服务本身无法运行，Orbit 也无法建立连接。上述实测只覆盖这一组版本，请按机构要求选用受支持的系统与客户端。
 
 当前支持 Cisco 5.x 命令行客户端的常见英文提示，包括登录账号、密码、连接组、二次密码、验证码和标准使用条款。非标准挑战、本地化提示、依赖专用图形组件的认证方式可能无法识别。遇到这类情况请联系机构 IT，不要在问题报告中提交认证信息。
 
